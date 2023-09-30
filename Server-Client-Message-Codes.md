@@ -20,37 +20,17 @@ When the ChatJS server and client interact with each other, they send with their
 | `0`  | `401` |      | Error: The user has given an incorrect password. |
 | `0`  | `403` |      | Error: The user has an invalid session ID. |
 | `0`  | `404` |      | Error: The user has given an incorrect username. |
-| `1`  |       |      | This message deals with  |
-| `1`  | `0`   |      | X |
-| `4`  |       |      | X |
-| `4`  | `0`   |      | X |
-| `4`  | `1`   |      | X |
-| `4`  | `2`   |      | X |
-| `4`  | `3`   |      | X |
-| `4`  | `4`   |      | X |
-| `4`  | `5`   |      | X |
-| `4`  | `6`   |      | X |
-| `4`  | `7`   |      | X |
-| `4`  | `8`   |      | X |
-| `5`  |       |      | X |
-| `10` |       |      | X |
-
-### Code `0`: New Connection
-
-A new connection has been established between the server and a client. It occurs when a client initially connects to the server. Along with this code, an additional opcode and type code are given to show the status of the new connection:
-
-### Code `1`: Resume Session
-
-This code indicates that the server is instructing the client to resume a previously established session. This is important in scenarios where a client temporarily disconnected and is now rejoining the session.
-
-### Code `4`: Socials
-
-This code signifies that the server is sending social-related information or updates to the client. Social includes friend requests, notifications, or other social interaction data.
-
-### Code `5`: Message Sent
-
-This code indicates that a message has been sent from the server to the client. The content and purpose of the message are conveyed in the message payload.
-
-### Code `10`: Pong
-
-In network communications, a "ping" is often used to check the reachability of a host. The "pong" is the response to a ping. In this context, it is a response from the server to acknowledge the client's ping or to indicate that the server is still responsive.
+| `1`  |       |      | This message deals with resuming a discontinued user session. |
+| `1`  | `0`   |      | Sent all messages to the user, but not images. |
+| `4`  |       |      | This message deals with social interactions, like friend requests, or notifications. |
+| `4`  | `0`   |      | Returned main social data about user. |
+| `4`  | `1`   |      | A user was sent a new friend request. |
+| `4`  | `2`   |      | Success: User's friend request accepted. |
+| `4`  | `3`   |      | Failure: User's friend request rejected. |
+| `4`  | `4`   |      | Success: User's friend request cancelled. |
+| `4`  | `5`   |      | Success: The user's friend request that was submitted was recognized. |
+| `4`  | `6`   |      | Notification for a profile edit request. |
+| `4`  | `7`   |      | User removed from a friend group, or DM. |
+| `4`  | `8`   |      | User has been sent a message by a friend. |
+| `5`  |       |      | Success: The user has sent a message to the server. |
+| `10` |       |      | Success: The user's ping has been recognized. A.k.a a 'pong'. |
