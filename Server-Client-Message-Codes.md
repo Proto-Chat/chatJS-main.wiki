@@ -34,3 +34,38 @@ When the ChatJS server and client interact with each other, they send with their
 | `4`  | `8`   |      | User has been sent a message by a friend. |
 | `5`  |       |      | Success: The user has sent a message to the server. |
 | `10` |       |      | Success: The user's ping has been recognized. A.k.a a 'pong'. |
+
+## Client to Server Codes
+
+| Code | Op  | Explanation |
+| ---- | --- | ----------- |
+| `0`  |     | This message deals with establishing new connections and signing in, or signing up. |
+| `0`  | `0` | The user is requesting to log in. |
+| `0`  | `1` | The user is requesting to create an account. |
+| `0`  | `2` | The user is submitting a confirmation code. |
+| `1`  |     | This message deals with confirmation codes or registration errors. |
+| `1`  | `0` | The user is requesting everything, except the images of the page they are on. |
+| `2`  |     | This message deals with logging out from a session. |
+| `2`  | `0` | The user requests to log out from every session with their account. |
+| `2`  | `1` | The user requests only to log out from the session they are in. |
+| `3`  |     | This message deals with accessing DMs and other's messages. |
+| `3`  | `0` | The user requests all messages between them and a specific user. |
+| `3`  | `1` | The user requests to open a new DM with a user. |
+| `3`  | `2` | The user requests to close a current DM with a user. |
+| `3`  | `3` | THe user is sending a read receipt, to tell other clients that they have read the message. |
+| `4`  |     | This message deals with requesting social information. |
+| `4`  | `0` |  |
+| `4`  | `1` | The user is sending a friend request. |
+| `4`  | `2` | The user is accepting a friend request sent to them. |
+| `4`  | `3` | The user is rejecting a friend request sent to them. |
+| `4`  | `4` | The user is canceling a friend request they sent. |
+| `4`  | `5` | The user is requesting to change their profile. |
+| `4`  | `6` | The user is requesting to remove a friend. |
+| `4`  | `7` | The user is requesting a list of their friends. |
+| `4`  | `8` | The user is asking to create a group DM, with multiple users. |
+| `4`  | `9` | The user is asking to remove themselves from a group DM. |
+| `5`  |     | This message deals with creating and manipulating messages by the user. |
+| `5`  | `0` | The user is acknowledging that they have received a message. |
+| `5`  | `1` | The user wants to delete a message. |
+| `5`  | `2` | The user wants to edit a message they sent. |
+| `10` |     | The user checks their access to the server with a 'ping'. |
