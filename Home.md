@@ -8,4 +8,4 @@ Ready to dive into ChatJs? Our documentation is your go-to resource for understa
 
 - [**Installation Guide:**](https://github.com/ION606/chatJS/wiki/Installation-Guide) New to ChatJS? Get up and running quickly with our step-by-step guide that walks you through setting up ChatJS locally on your own computer.
 
-- **Server/Client Communication:** Discover how the front end and back end of ChatJS interact with each other.
+- [**Server/Client Communication:**](https://github.com/ION606/chatJS/wiki/Server-Client-Message-Codes) Discover how the front end and back end of ChatJS interact with each other.
